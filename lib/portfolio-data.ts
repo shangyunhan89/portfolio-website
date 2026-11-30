@@ -12,6 +12,7 @@ export type ProjectLogImage = {
   path: string;
   alt: string;
   label?: string;
+  background?: 'mint';
 };
 
 export type ProjectLogSection = {
@@ -19,6 +20,8 @@ export type ProjectLogSection = {
   title: string;
   description: string;
   image: ProjectLogImage;
+  imagePair?: [ProjectLogImage, ProjectLogImage];
+  supportingImage?: ProjectLogImage;
 };
 
 export type ProjectLog = {
@@ -68,6 +71,15 @@ export const projects: Project[] = [
   },
   {
     number: '03',
+    title: 'RIVORY',
+    category: 'Service Design, UI/UX Design',
+    description: 'A community-based river monitoring system that captures transient pollution through automated sampling, on-site screening, and citizen participation.',
+    image: '/images/rivory/river.png',
+    tags: ['ARDUINO', 'BLENDER', 'UI/UX'],
+    accent: 'mint',
+  },
+  {
+    number: '04',
     title: 'AI Fabric Lab',
     category: 'AI Textile · Generative Interaction',
     description: 'An AI-powered textile platform that transforms text inputs into adjustable fabric patterns through real-time generative interaction and control.',
@@ -136,15 +148,15 @@ export const projectLogs: Record<string, ProjectLog> = {
       },
     ],
   },
-  '03': {
-    number: '03',
+  '04': {
+    number: '04',
     title: 'AI Fabric Lab',
     subtitle: 'AI Textile · Generative Interaction',
     tags: ['STABLE DIFFUSION', 'LoRA', 'CONTROLNET'],
     overview: 'AI Fabric Lab is an interactive generative design platform that explores how AI can support textile ideation. Users can generate and adjust textile patterns through text and image inputs while controlling visual parameters in real time.',
     scene: {
-      path: '/images/aifabriclab/fig.png',
-      alt: 'AI Fabric Lab project scene',
+      path: '/images/aifabriclab/screen11.png',
+      alt: 'AI Fabric Lab interface with garment controls and a 2D pattern editor',
       label: 'AI Fabric Lab scene',
     },
     sections: [
@@ -158,7 +170,41 @@ export const projectLogs: Record<string, ProjectLog> = {
         number: '04',
         title: 'Generation results',
         description: 'Generating multiple weave structures while preserving color and structural details.',
-        image: { path: '/images/aifabriclab/fig2.png', alt: 'AI Fabric Lab generation results', label: 'AI Fabric Lab generation results' },
+        image: { path: '/images/aifabriclab/website1.png', alt: 'AI Fabric Lab 2D dress pattern preview' },
+        supportingImage: { path: '/images/aifabriclab/website2.png', alt: 'AI Fabric Lab 3D preview of a yellow dress and its fabric weave' },
+      },
+    ],
+  },
+  '03': {
+    number: '03',
+    title: 'RIVORY',
+    subtitle: 'Service Design, UI/UX Design',
+    tags: ['ARDUINO', 'BLENDER', 'UI/UX'],
+    overview: 'Rivory integrates real-time sensing, automated sampling, and on-site screening to capture transient river pollution and engage communities in water quality monitoring.',
+    scene: { path: '/images/rivory/water1.png', alt: 'RIVORY river monitoring system' },
+    sections: [
+      {
+        number: '03',
+        title: 'Underwater Monitoring Node',
+        description: 'Detects water quality anomalies in real time and automatically preserves samples.',
+        imagePair: [
+          { path: '/images/rivory/m1.png', alt: 'Underwater monitoring node design' },
+          { path: '/images/rivory/model1.png', alt: 'Underwater monitoring node model' },
+        ],
+        image: { path: '/images/rivory/water2.png', alt: 'Underwater monitoring node in context' },
+      },
+      {
+        number: '04',
+        title: 'Preliminary Testing Bench',
+        description: 'Enables rapid on-site screening, sample bottle cleaning, and storage.',
+        image: { path: '/images/rivory/m2.png', alt: 'Preliminary testing bench design' },
+        supportingImage: { path: '/images/rivory/water3.png', alt: 'Preliminary testing bench in context' },
+      },
+      {
+        number: '05',
+        title: 'Community App',
+        description: 'Connects residents through task coordination, data sharing, and feedback.',
+        image: { path: '/images/rivory/ui-design.png', alt: 'RIVORY community app interface designs', background: 'mint' },
       },
     ],
   },

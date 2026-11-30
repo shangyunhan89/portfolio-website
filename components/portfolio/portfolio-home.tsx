@@ -144,6 +144,7 @@ function ProjectImagePlaceholder({ image, className = '', reduceMotion }: { imag
   return (
     <motion.figure
       className={`project-log-placeholder ${hasImage ? 'has-image' : ''} ${className}`}
+      data-background={image.background}
       initial={reduceMotion ? false : { opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.18 }}
@@ -254,7 +255,19 @@ function ProjectLogModal({ open, onClose, triggerRef, reduceMotion, projectLog }
               {projectLog.sections.map((section) => (
                 <section className="project-log-section" key={section.number}>
                   <div className="project-log-section-heading"><span className="project-log-index">{section.number} — {section.title}</span><p className="project-log-description">{section.description}</p></div>
-                  <ProjectImagePlaceholder key={section.image.path} image={section.image} className="project-log-mode-image" reduceMotion={reduceMotion} />
+                  <div className="project-log-image-stack">
+                    {section.imagePair && (
+                      <div className="project-log-image-pair">
+                        {section.imagePair.map((image) => (
+                          <ProjectImagePlaceholder key={image.path} image={image} className="project-log-mode-image" reduceMotion={reduceMotion} />
+                        ))}
+                      </div>
+                    )}
+                    <ProjectImagePlaceholder key={section.image.path} image={section.image} className="project-log-mode-image" reduceMotion={reduceMotion} />
+                    {section.supportingImage && (
+                      <ProjectImagePlaceholder key={section.supportingImage.path} image={section.supportingImage} className="project-log-mode-image" reduceMotion={reduceMotion} />
+                    )}
+                  </div>
                 </section>
               ))}
 
